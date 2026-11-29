@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>题库与组卷</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <link rel="stylesheet" href="question-bank.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script defer src="question-bank.js"></script>
+</head>
+<body>
+<header><div><a href="./">← 返回知识库</a><h1>题库与组卷</h1><p>录入题目、按知识点筛选，选择题目后打印试卷。</p></div><button id="print" type="button">打印试卷</button></header>
+<main>
+  <section class="panel" id="sync-panel"><h2>跨设备同步</h2><p>站内题库可直接浏览；公开仓库无需令牌即可读取。只有将修改同步到 GitHub 时才需要令牌，且令牌仅保存在当前页面内。</p>
+    <div class="grid"><label>仓库（所有者/仓库名）<input id="repo" value="philolxz-boop/high-school-math-cn"></label><label>GitHub 令牌<input id="token" type="password" autocomplete="off" placeholder="具有该仓库内容读写权限的令牌"></label></div>
+    <div class="actions"><button id="load" type="button">读取云端题库</button><button id="save" type="button">同步到 GitHub</button><button id="export" type="button">导出 JSON 备份</button><label class="button secondary">导入 JSON 备份<input id="import" type="file" accept="application/json,.json" hidden></label></div>
+    <p class="notice">第一次同步前请先读取云端；本地修改不会自动上传。若云端已变化，上传会停止，请先导出本地备份，再重新读取和合并。</p><p id="status" role="status">本地草稿仅保存在当前浏览器，请定期备份。</p>
+  </section>
+  <section class="panel" id="editor"><h2 id="form-title">录入试题</h2><form id="form"><div class="grid"><label>题型<select id="type"><option>选择题</option><option>填空题</option><option>解答题</option></select></label><label>知识点<input id="topic" required placeholder="例如：二次函数"></label><label>难度<select id="difficulty"><option>基础</option><option selected>中等</option><option>提高</option></select></label><label>来源（可选）<input id="source" placeholder="例如：校内练习"></label></div><label>题目内容<textarea id="question" required rows="5" placeholder="输入题目；行内公式使用 $...$，独立公式使用 $$...$$。选择题选项请一起输入。"></textarea></label><label>答案<textarea id="answer" rows="2"></textarea></label><label>解析<textarea id="explanation" rows="4"></textarea></label><div class="actions"><button type="submit">保存到本地草稿</button><button id="cancel" type="button" class="secondary" hidden>取消编辑</button></div></form><p class="notice">Word 题目可暂时复制文本后校对录入；公式、图片和复杂排版可能需要手动补充。自动批量导入待有样本文档后适配。</p></section>
+  <section class="panel" id="library"><div class="heading"><h2>题库 <span id="count"></span></h2><label>搜索<input id="search" placeholder="题目、知识点或来源"></label></div><div class="grid filters"><label>知识点<select id="filter-topic"><option value="">全部</option></select></label><label>题型<select id="filter-type"><option value="">全部</option><option>选择题</option><option>填空题</option><option>解答题</option></select></label><label>难度<select id="filter-difficulty"><option value="">全部</option><option>基础</option><option>中等</option><option>提高</option></select></label></div><div class="actions"><button id="select-visible" type="button" class="secondary">选中筛选结果</button><button id="clear-filters" type="button" class="secondary">清除筛选</button></div><div id="questions"></div></section>
+  <section class="panel" id="paper"><div class="heading"><div><h2>组卷清单 <span id="selected-count"></span></h2><p>勾选题库中的题目，按加入顺序排列。打印对话框可选择保存为 PDF。</p></div><label><input id="show-answers" type="checkbox"> 打印答案与解析</label></div><label>试卷标题<input id="paper-title" value="数学练习卷"></label><button id="clear-selected" type="button" class="secondary">清空组卷</button><div id="selected"></div></section>
+  <section id="print-area" aria-label="打印预览"></section>
+</main>
+</body></html>
